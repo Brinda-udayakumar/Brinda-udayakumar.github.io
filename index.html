@@ -375,7 +375,7 @@
     <div class="facts">
       <div class="fact"><b>3.93<i>/4.0</i></b><span>MS CS GPA at ASU</span></div>
       <div class="fact"><b>3<i> yrs</i></b><span>Software engineering in industry</span></div>
-      <div class="fact"><b>7</b><span>Research and build projects</span></div>
+      <div class="fact"><b>8</b><span>Research and build projects</span></div>
       <div class="fact"><b>1</b><span>IEEE Xplore publication</span></div>
     </div>
   </div>
@@ -426,6 +426,76 @@
           <div class="tags">
             <span class="tag">PyTorch</span><span class="tag">Ultralytics</span><span class="tag">Python</span>
             <span class="tag">Multi-agent systems</span><span class="tag">PX4 / MAVROS</span><span class="tag">SLURM</span>
+          </div>
+        </article>
+
+        <!-- video QA -->
+        <article class="rec" data-dom="nlp" data-domain="nlp vision">
+          <div class="rec-top">
+            <span class="rec-domain">NLP &amp; LLMs</span>
+            <span class="sep"></span>
+            <span class="rec-place">CSE 576, Arizona State University</span>
+            <span class="rec-date">Sep &ndash; Dec 2026</span>
+          </div>
+          <h3>Question answering over what lecture videos show on screen</h3>
+          <p>
+            Video assistants answer from the transcript, so they fail when the answer only appears on screen: a number
+            in a table, a label in a diagram, a line of code. I built a training&#8209;free pipeline that first creates a
+            benchmark of questions the transcript cannot answer, then answers them by retrieving the right screens
+            (BM25, dense text and CLIP fused, an LLM reranker, a dynamic number of screens) and reading them with a
+            vision&#8209;language model. It beats a video model given 96 frames by 14.5 points while reading only a few
+            screens per question, and it holds up on the public SlideVQA benchmark.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>72.9%</b><span>Accuracy, our system</span></div>
+            <div class="metric"><b>58.4%</b><span>Video model, 96 frames</span></div>
+            <div class="metric"><b>2,790</b><span>Benchmark questions</span></div>
+            <div class="metric"><b>98</b><span>Lecture videos</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Retrieval</span><span class="tag">Vision-language models</span>
+            <span class="tag">Qwen3-VL</span><span class="tag">Whisper</span><span class="tag">Evaluation design</span>
+          </div>
+          <div class="links">
+            <a class="link" href="https://github.com/Brinda-udayakumar/frame-grounded-video-qa" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- EV reservations -->
+        <article class="rec" data-dom="eng" data-domain="eng">
+          <div class="rec-top">
+            <span class="rec-domain">Distributed systems</span>
+            <span class="sep"></span>
+            <span class="rec-place">CSE 512, Arizona State University &middot; team of three</span>
+            <span class="rec-date">Oct &ndash; Dec 2026</span>
+          </div>
+          <h3>Multi&#8209;city EV charging reservations under failure</h3>
+          <p>
+            When one city's chargers are full and a neighbor's are free, what should a reservation system do, and does
+            that choice hold up when a server crashes? Our team ran three cities, each with its own CockroachDB, and
+            compared static escrow, where a full city can only redirect the driver, with dynamic escrow, where it
+            borrows idle ports from a neighbor. I owned the evaluation: the metrics pipeline (overflow absorbed, drivers
+            turned away while a charger sat free, availability with a city down, and a double&#8209;booking check) and
+            the methodology chapter of the report. Dynamic escrow filled all 622 ports, cut stranded rejections from
+            83% to zero and kept serving with a city down, without a single double booking.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>83% &rarr; 0%</b><span>Stranded rejections</span></div>
+            <div class="metric"><b>422 vs 310</b><span>Served with a city down</span></div>
+            <div class="metric"><b>0</b><span>Double bookings</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">CockroachDB</span><span class="tag">FastAPI</span><span class="tag">Python</span>
+            <span class="tag">pandas</span><span class="tag">Fault injection</span>
+          </div>
+          <div class="links">
+            <a class="link" href="https://github.com/hrisikaj/ev-project" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              Team repo on GitHub
+            </a>
           </div>
         </article>
 
@@ -489,27 +559,6 @@
           <div class="tags">
             <span class="tag">Swin Transformer</span><span class="tag">Swin-UNet</span>
             <span class="tag">Mask R-CNN</span><span class="tag">PyTorch</span><span class="tag">Medical imaging</span>
-          </div>
-        </article>
-
-        <!-- 4 -->
-        <article class="rec" data-dom="nlp" data-domain="nlp vision">
-          <div class="rec-top">
-            <span class="rec-domain">NLP &amp; LLMs</span>
-            <span class="sep"></span>
-            <span class="rec-place">CSE 576, Arizona State University</span>
-            <span class="live">In progress</span>
-            <span class="rec-date">Fall 2026</span>
-          </div>
-          <h3>Question answering grounded in video frames</h3>
-          <p>
-            Video QA models answer confidently from language priors even when the evidence is not on screen. This
-            project attacks that by improving how frames are selected and represented before the question ever reaches
-            the model, so answers stay grounded in what a given frame actually shows. Currently in build.
-          </p>
-          <div class="tags">
-            <span class="tag">Vision-language models</span><span class="tag">Frame selection</span>
-            <span class="tag">Evaluation design</span>
           </div>
         </article>
 
